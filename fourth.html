@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>document</title>
+  <style>
+    .counter-container {
+      text-align: center;
+      margin-top: 50px;
+      font-family: Arial, sans-serif;
+    }
+    #value {
+      font-size: 2em;
+      margin: 20px;
+    }
+    button {
+      font-size: 1.5em;
+      padding: 10px 20px;
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="counter-container">
+    <button id="decrease">-</button>
+    <span id="value">0</span>
+    <button id="increase">+</button>
+  </div>
+
+  <script>
+    let count = Number(localStorage.getItem('myCounter')) || 0;
+    const valueEl = document.getElementById('value');
+
+    valueEl.textContent = count;
+
+    function updateCount(newCount) {
+      count = newCount;
+      valueEl.textContent = count;
+      localStorage.setItem('myCounter', count);
+    }
+
+    document.getElementById('increase').addEventListener('click', () => {
+      updateCount(count + 1);
+    });
+
+    document.getElementById('decrease').addEventListener('click', () => {
+      updateCount(count - 1);
+    });
+  </script>
+
+</body>
+</html>
